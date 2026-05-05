@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Já conheces o teu Regulamento Interno?</title>
+    <style>
+        /* ==========================================================================
+           Variáveis CSS para Design Moderno
+           ========================================================================== */
+        :root {
+            --primary-color: #4F46E5;
+            --primary-hover: #4338CA;
+            --success-color: #10B981;
+            --success-bg: #D1FAE5;
+            --danger-color: #EF4444;
+            --danger-bg: #FEE2E2;
+            --bg-color: #F3F4F6;
+            --surface-color: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --radius-md: 0.5rem;
+            --radius-lg: 1rem;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================================================
+           Reset e Tipografia Base
+           ========================================================================== */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+            line-height: 1.5;
+        }
+
+        /* ==========================================================================
+           Layout Principal (Cartão)
+           ========================================================================== */
+        .app-container {
+            background-color: var(--surface-color);
+            width: 100%;
+            max-width: 600px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .escola-logo {
+            max-height: 40px; /* Podes ajustar a altura do logótipo aqui */
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .progress-bar-bg {
+            height: 4px;
+            background-color: var(--border-color);
+            width: 100%;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .content {
+            padding: 2rem 1.5rem;
+        }
+
+        /* ==========================================================================
+           Elementos de Formulário e UI
+           ========================================================================== */
+        .question-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        /* Labels para Radio e Checkbox */
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            background-color: var(--surface-color);
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-color);
+            background-color: #EEF2FF;
+        }
+
+        .option-label input {
+            margin-right: 1rem;
+            transform: scale(1.2);
+            accent-color: var(--primary-color);
+        }
+
+        /* Inputs de Texto e Selects */
+        .text-input, .select-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .text-input:focus, .select-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Bloco para correspondência (Match) */
+        .match-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: var(--bg-color);
+            border-radius: var(--radius-md);
+        }
+
+        .match-question {
+            font-weight: 500;
+        }
+
+        /* Botões */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            margin-top: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn:disabled {
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* ==========================================================================
+           Estados de Validação (Feedback Imediato)
+           ========================================================================== */
+        .correct-answer {
+            border-color: var(--success-color) !important;
+            background-color: var(--success-bg) !important;
+            color: #065F46;
+        }
+
+        .incorrect-answer {
+            border-color: var(--danger-color) !important;
+            background-color: var(--danger-bg) !important;
+            color: #991B1B;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ==========================================================================
+           Ecrãs e Transições
+           ========================================================================== */
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-container {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0%, var(--border-color) 0%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+
+        .score-circle::inner {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: var(--surface-color);
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: absolute;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Cabeçalho com Progresso -->
+        <div class="header" id="quiz-header">
+            <div class="header-title-group">
+                <!-- Link atualizado para contornar o bloqueio do Google Drive -->
+                <img src="https://lh3.googleusercontent.com/d/1CZtd-bWPNy8rGmeqBl52H-U_Kk07nWq0" alt="Logótipo AE Álvaro Velho" class="escola-logo" onerror="this.style.display='none'">
+                <h1>Já conheces o teu Regulamento Interno?</h1>
+            </div>
+            <span class="progress-text" id="progress-text">1 / 5</span>
+        </div>
+        <div class="progress-bar-bg" id="quiz-progress-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Ecrã do Quiz -->
+        <div class="content screen active" id="quiz-screen">
+            <div id="question-container">
+                <!-- O conteúdo da pergunta será injetado aqui via JS -->
+            </div>
+            <button class="btn" id="submit-btn">Confirmar Resposta</button>
+            <button class="btn" id="next-btn" style="display: none; background-color: var(--success-color);">Próxima Pergunta</button>
+        </div>
+
+        <!-- Ecrã de Resultados -->
+        <div class="content screen" id="results-screen">
+            <div class="results-container">
+                <h2 class="question-title">Quiz Concluído!</h2>
+                <div class="score-circle" id="score-circle">
+                    <span class="score-text" id="final-score-text">0%</span>
+                </div>
+                <p id="final-message" style="margin-bottom: 2rem; color: var(--text-muted);"></p>
+                <button class="btn" id="restart-btn">Reiniciar Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ==========================================================================
+         * 1. DADOS DE ENTRADA (MOCK JSON)
+         * Simula o JSON recebido (Agora com as 30 perguntas sobre o Regulamento)
+         * ==========================================================================
+         */
+        const rawJSON = [
+            { id: 1, pergunta: "Qual é a escola sede do Agrupamento de Escolas Álvaro Velho?", opcoes: ["EB dos Fidalguinhos", "EB de Lavradio", "EB Álvaro Velho", "Secundária do Barreiro"], resposta_correta: "EB Álvaro Velho" },
+            { id: 2, pergunta: "O que constitui o 'Dever de Assiduidade' do aluno?", opcoes: ["Apenas alunos com más notas o têm", "Chegar 30 min antes", "Ir à escola nos testes", "Comparecer a todas as aulas e atividades"], resposta_correta: "Comparecer a todas as aulas e atividades" },
+            { id: 3, pergunta: "Quem tem a competência de aprovar o Regulamento Interno?", opcoes: ["O Diretor", "O Conselho de Turma", "O Conselho Geral", "A Associação de Estudantes"], resposta_correta: "O Conselho Geral" },
+            { id: 4, pergunta: "Qual é o órgão de administração e gestão do Agrupamento?", opcoes: ["Conselho Pedagógico", "Diretor", "Conselho Geral", "Diretor de Turma"], resposta_correta: "Diretor" },
+            { id: 5, pergunta: "Qual o prazo legal preferencial para a justificação de uma falta?", opcoes: ["1 dia útil", "3 dias úteis", "5 dias úteis", "1 semana"], resposta_correta: "3 dias úteis" },
+            { id: 6, pergunta: "Quem deve justificar as faltas de um aluno menor de idade?", opcoes: ["O próprio aluno", "O Diretor de Turma", "O Delegado de Turma", "O Encarregado de Educação"], resposta_correta: "O Encarregado de Educação" },
+            { id: 7, pergunta: "A utilização de telemóveis na sala de aula é...", opcoes: ["Livre para todos", "Permitida se estiver no silêncio", "Estritamente proibida, salvo autorização do professor", "Permitida apenas para jogar"], resposta_correta: "Estritamente proibida, salvo autorização do professor" },
+            { id: 8, pergunta: "O que acontece se um aluno ultrapassar o limite de faltas injustificadas?", opcoes: ["É expulso imediatamente", "Tem de cumprir um Plano de Recuperação", "Paga uma multa à escola", "Não acontece rigorosamente nada"], resposta_correta: "Tem de cumprir um Plano de Recuperação" },
+            { id: 9, pergunta: "Qual o principal interveniente na articulação entre a escola e a família?", opcoes: ["Assistente Operacional", "Diretor de Turma", "Psicólogo escolar", "Presidente do Conselho Geral"], resposta_correta: "Diretor de Turma" },
+            { id: 10, pergunta: "Como se processa o acesso regular ao recinto escolar pelos alunos?", opcoes: ["Dizendo o nome na portaria", "Mediante a apresentação do Cartão de Estudante", "Com autorização da polícia", "Sem qualquer controlo na entrada"], resposta_correta: "Mediante a apresentação do Cartão de Estudante" },
+            { id: 11, pergunta: "Se um aluno sofrer um acidente na escola, quem deve ser acionado?", opcoes: ["O Seguro Escolar", "O centro de saúde pago pelos pais", "A segurança social", "A câmara municipal"], resposta_correta: "O Seguro Escolar" },
+            { id: 12, pergunta: "Que órgão representa formalmente os interesses dos alunos do 3º Ciclo?", opcoes: ["Associação de Pais", "Associação de Estudantes", "Direção de Turma", "Assembleia da República"], resposta_correta: "Associação de Estudantes" },
+            { id: 13, pergunta: "O vestuário dos alunos no recinto escolar deve ser...", opcoes: ["Sempre um uniforme obrigatório", "Fato de treino para todas as aulas", "Adequado e respeitador do contexto educativo", "Roupa de praia em dias de calor intenso"], resposta_correta: "Adequado e respeitador do contexto educativo" },
+            { id: 14, pergunta: "Um atraso de um aluno superior à tolerância prevista resulta na marcação de...", opcoes: ["Falta de material", "Falta de presença", "Expulsão definitiva da aula", "Nota negativa automática no período"], resposta_correta: "Falta de presença" },
+            { id: 15, pergunta: "Faltar a um momento de avaliação formal (teste) obriga sempre à...", opcoes: ["Realização imediata no dia seguinte", "Apresentação de justificação médica ou legal validada", "Perda automática do ano letivo", "Substituição por trabalho oral"], resposta_correta: "Apresentação de justificação médica ou legal validada" },
+            { id: 16, pergunta: "Onde se devem dirigir prioritariamente as famílias para tratar de assuntos administrativos do aluno?", opcoes: ["Ao Diretor do Agrupamento", "Ao Conselho Pedagógico", "Aos Serviços Administrativos", "Aos Assistentes Operacionais no pátio"], resposta_correta: "Aos Serviços Administrativos" },
+            { id: 17, pergunta: "Um aluno menor de idade pode sair do recinto escolar durante os furos ou intervalos?", opcoes: ["Sim, livremente em qualquer altura", "Apenas se tiver o cartão com autorização do Encarregado de Educação", "Apenas às sextas-feiras à tarde", "Apenas se acompanhado por colegas mais velhos"], resposta_correta: "Apenas se tiver o cartão com autorização do Encarregado de Educação" },
+            { id: 18, pergunta: "As faltas de presença dos alunos dividem-se legalmente em duas naturezas. Quais?", opcoes: ["Boas e Más", "Curtas e Longas", "Justificadas e Injustificadas", "Obrigatórias e Facultativas"], resposta_correta: "Justificadas e Injustificadas" },
+            { id: 19, pergunta: "A coordenação e supervisão das atividades pedagógicas do agrupamento cabem ao...", opcoes: ["Conselho Geral", "Diretor de Turma", "Conselho Pedagógico", "Conselho de Associação de Pais"], resposta_correta: "Conselho Pedagógico" },
+            { id: 20, pergunta: "Quem é responsável por reparar ou indemnizar danos intencionais ao material da escola?", opcoes: ["O Ministério da Educação", "A Autarquia local", "O aluno causador do dano e o seu Encarregado de Educação", "A Associação de Estudantes"], resposta_correta: "O aluno causador do dano e o seu Encarregado de Educação" },
+            { id: 21, pergunta: "O comportamento exigido na Biblioteca Escolar pressupõe, fundamentalmente...", opcoes: ["Falar em voz alta", "Silêncio e cumprimento estrito das regras do espaço", "Comer durante a leitura dos livros", "Correr ativamente entre as estantes"], resposta_correta: "Silêncio e cumprimento estrito das regras do espaço" },
+            { id: 22, pergunta: "O documento nacional que define os direitos e deveres e serve de base ao Regulamento Interno é o...", opcoes: ["Constituição da República", "Estatuto do Aluno e Ética Escolar", "Código Civil de Portugal", "Estatuto da Carreira Docente"], resposta_correta: "Estatuto do Aluno e Ética Escolar" },
+            { id: 23, pergunta: "O comportamento e a correta utilização do Refeitório exigem...", opcoes: ["Comportamento cívico, ordem e respeito pelos outros", "Que as refeições durem menos de 5 minutos", "Que todos os alunos lavem as panelas no fim", "Pagamento exclusivo em numerário no prato"], resposta_correta: "Comportamento cívico, ordem e respeito pelos outros" },
+            { id: 24, pergunta: "O consumo de alimentos ou de pastilhas elásticas dentro da sala de aula é...", opcoes: ["Estritamente proibido", "Permitido apenas na época de testes", "Totalmente aconselhado", "Permitido com autorização do delegado de turma"], resposta_correta: "Estritamente proibido" },
+            { id: 25, pergunta: "A utilização dos cacifos disponibilizados nos corredores da escola pressupõe...", opcoes: ["O arrombamento de um cacifo vazio", "O cumprimento das regras anuais de atribuição e aluguer", "A partilha obrigatória com turmas inteiras", "Deixar sempre a porta sem cadeado para vistoria"], resposta_correta: "O cumprimento das regras anuais de atribuição e aluguer" },
+            { id: 26, pergunta: "Logo que soe o toque de entrada, a atitude correta do aluno é...", opcoes: ["Ir comprar comida ao bar", "Continuar no campo de jogos", "Dirigir-se com prontidão para junto da respetiva sala de aula", "Ir esperar pelos colegas fora do portão principal"], resposta_correta: "Dirigir-se com prontidão para junto da respetiva sala de aula" },
+            { id: 27, pergunta: "Pode um professor reter um telemóvel que esteja a ser usado indevidamente durante a aula?", opcoes: ["Não, porque é propriedade privada", "Sim, entregando-o nos serviços competentes para devolução ao EE", "Sim, ficando com ele no final do ano letivo", "Apenas se o aluno for do 1º Ciclo"], resposta_correta: "Sim, entregando-o nos serviços competentes para devolução ao EE" },
+            { id: 28, pergunta: "No âmbito do agrupamento, o Desporto Escolar e os Clubes funcionam como...", opcoes: ["Atividades curriculares de frequência obrigatória para todos", "Oferta de complemento curricular (assiduidade obrigatória após inscrição)", "Medidas puramente disciplinares", "Atividades exclusivas de fim de semana"], resposta_correta: "Oferta de complemento curricular (assiduidade obrigatória após inscrição)" },
+            { id: 29, pergunta: "A aplicação de uma medida disciplinar corretiva tem como principal finalidade educativa...", opcoes: ["A exposição do aluno perante a escola", "A integração do aluno e a reparação do dano causado", "A suspensão imediata e irrevogável", "Baixar as notas no final do período letivo"], resposta_correta: "A integração do aluno e a reparação do dano causado" },
+            { id: 30, pergunta: "Qual é o órgão com a competência máxima para eleger o Diretor do Agrupamento de Escolas?", opcoes: ["A totalidade dos alunos matriculados", "O Presidente da Câmara Municipal", "O Conselho Geral", "O Ministério da Educação diretamente a partir de Lisboa"], resposta_correta: "O Conselho Geral" }
+        ];
+
+        /**
+         * ==========================================================================
+         * 2. MOTOR DE TRANSFORMAÇÃO DE DADOS (REGRAS DE NEGÓCIO)
+         * Aqui transformamos o array original em diferentes tipos de interação UI.
+         * ==========================================================================
+         */
+        class QuizTransformer {
+            constructor(data) {
+                this.originalData = [...data];
+            }
+
+            // Utilitário para baralhar arrays
+            shuffle(array) {
+                return array.sort(() => Math.random() - 0.5);
+            }
+
+            /**
+             * Gera a lista final do quiz garantindo exatamente 1 pergunta na UI por cada pergunta no JSON.
+             */
+            generateQuiz() {
+                const quizPlaylist = [];
+                const data = [...this.originalData]; 
+
+                // Para cada pergunta no JSON, geramos uma interação no ecrã (total de 30)
+                data.forEach((q, index) => {
+                    const rand = Math.random();
+                    
+                    // Correspondência (usa a pergunta atual + 2 seguintes usando o índice para não esgotar a pool)
+                    if (rand < 0.25) {
+                        const q2 = data[(index + 1) % data.length];
+                        const q3 = data[(index + 2) % data.length];
+                        quizPlaylist.push(this.createMatch([q, q2, q3]));
+                    } 
+                    // Múltiplas corretas / Checkbox (usa a atual + a seguinte)
+                    else if (rand < 0.5) {
+                        const q2 = data[(index + 1) % data.length];
+                        quizPlaylist.push(this.createCheckbox([q, q2]));
+                    } 
+                    // Resposta Curta Textual
+                    else if (rand < 0.75) {
+                        quizPlaylist.push(this.createShortText(q));
+                    } 
+                    // Verdadeiro ou Falso
+                    else {
+                        quizPlaylist.push(this.createTrueFalse(q));
+                    }
+                });
+
+                // Baralha a ordem final das 30 perguntas geradas
+                return this.shuffle(quizPlaylist);
+            }
+
+            /**
+             * TIPO 1: VERDADEIRO / FALSO
+             * Lógica: 50% de probabilidade de apresentar a resposta correta vs errada.
+             */
+            createTrueFalse(questionObj) {
+                const isTrue = Math.random() > 0.5;
+                // Se for para ser "Verdadeiro", usa a correta. Se for "Falso", apanha a 1ª opção que não seja a correta.
+                const statement = isTrue 
+                    ? questionObj.resposta_correta 
+                    : questionObj.opcoes.find(opt => opt !== questionObj.resposta_correta);
+
+                return {
+                    type: 'tf',
+                    title: "Verdadeiro ou Falso?",
+                    text: `Sobre a pergunta: "${questionObj.pergunta}"<br><b>Afirmação:</b> A resposta é ${statement}.`,
+                    options: ['Verdadeiro', 'Falso'],
+                    correctAnswer: isTrue ? 'Verdadeiro' : 'Falso'
+                };
+            }
+
+            /**
+             * TIPO 2: CAIXAS DE VERIFICAÇÃO (Múltiplas corretas)
+             * Lógica: Agrupa 2 perguntas. Constrói afirmações (algumas corretas, outras falsas).
+             */
+            createCheckbox(questionsArray) {
+                const statements = [];
+                const correctAnswers = [];
+
+                questionsArray.forEach(q => {
+                    // Adiciona uma afirmação verdadeira baseada na pergunta
+                    const trueStmt = `${q.pergunta.replace('?', '')} é ${q.resposta_correta}.`;
+                    statements.push(trueStmt);
+                    correctAnswers.push(trueStmt);
+
+                    // Adiciona uma distração falsa
+                    const wrongOpt = q.opcoes.find(opt => opt !== q.resposta_correta);
+                    if(wrongOpt) {
+                        const falseStmt = `${q.pergunta.replace('?', '')} é ${wrongOpt}.`;
+                        statements.push(falseStmt);
+                    }
+                });
+
+                return {
+                    type: 'checkbox',
+                    title: "Quais destas afirmações estão corretas? (Selecione todas as aplicáveis)",
+                    options: this.shuffle(statements),
+                    correctAnswers: correctAnswers // Array de strings com as opções corretas
+                };
+            }
+
+            /**
+             * TIPO 3: RESPOSTA CURTA (Input de texto)
+             * Lógica: Apenas a pergunta. A validação vai comparar strings ignorando case.
+             */
+            createShortText(questionObj) {
+                return {
+                    type: 'text',
+                    title: "Escreva a resposta correta:",
+                    text: questionObj.pergunta,
+                    correctAnswer: questionObj.resposta_correta.toLowerCase().trim()
+                };
+            }
+
+            /**
+             * TIPO 4: CORRESPONDÊNCIA (Select / Drag & Drop simplificado)
+             * Lógica: Agrupa 2 perguntas e apresenta dropdowns com as respostas corretas baralhadas.
+             */
+            createMatch(questionsArray) {
+                const questions = questionsArray.map(q => q.pergunta);
+                const answersToShuffle = questionsArray.map(q => q.resposta_correta);
+                
+                return {
+                    type: 'match',
+                    title: "Faça a correspondência correta selecionando a opção:",
+                    questions: questions,
+                    dropdownOptions: this.shuffle([...answersToShuffle]),
+                    correctAnswers: questionsArray.map(q => q.resposta_correta) // Mapeado por index da pergunta
+                };
+            }
+        }
+
+        /**
+         * ==========================================================================
+         * 3. ESTADO GLOBAL E MANIPULAÇÃO DO DOM (UI/UX)
+         * ==========================================================================
+         */
+        const state = {
+            questions: [],
+            currentIndex: 0,
+            score: 0
+        };
+
+        // Elementos DOM
+        const els = {
+            progressText: document.getElementById('progress-text'),
+            progressFill: document.getElementById('progress-fill'),
+            container: document.getElementById('question-container'),
+            submitBtn: document.getElementById('submit-btn'),
+            nextBtn: document.getElementById('next-btn'),
+            quizScreen: document.getElementById('quiz-screen'),
+            resultsScreen: document.getElementById('results-screen'),
+            header: document.getElementById('quiz-header'),
+            progressBg: document.getElementById('quiz-progress-bg')
+        };
+
+        // Inicia a aplicação
+        function initQuiz() {
+            const transformer = new QuizTransformer(rawJSON);
+            state.questions = transformer.generateQuiz();
+            state.currentIndex = 0;
+            state.score = 0;
+            
+            els.resultsScreen.classList.remove('active');
+            els.quizScreen.classList.add('active');
+            els.header.style.display = 'flex';
+            els.progressBg.style.display = 'block';
+            
+            renderQuestion();
+        }
+
+        // Renderiza a pergunta atual com base no seu `type`
+        function renderQuestion() {
+            const q = state.questions[state.currentIndex];
+            els.container.innerHTML = `<h2 class="question-title">${q.title}</h2>`;
+            
+            if (q.text && q.type !== 'text') {
+                els.container.innerHTML += `<p style="margin-bottom:1rem">${q.text}</p>`;
+            }
+
+            const optionsGroup = document.createElement('div');
+            optionsGroup.className = 'options-group';
+
+            switch (q.type) {
+                case 'tf':
+                    q.options.forEach(opt => {
+                        optionsGroup.innerHTML += `
+                            <label class="option-label" data-type="radio">
+                                <input type="radio" name="tf_answer" value="${opt}">
+                                ${opt}
+                            </label>
+                        `;
+                    });
+                    break;
+                case 'checkbox':
+                    q.options.forEach((opt, index) => {
+                        optionsGroup.innerHTML += `
+                            <label class="option-label" data-type="checkbox">
+                                <input type="checkbox" name="cb_answer" value="${opt}" id="cb_${index}">
+                                ${opt}
+                            </label>
+                        `;
+                    });
+                    break;
+                case 'text':
+                    optionsGroup.innerHTML += `
+                        <p style="margin-bottom:0.5rem">${q.text}</p>
+                        <input type="text" class="text-input" id="text_answer" placeholder="Escreva a sua resposta aqui..." autocomplete="off">
+                    `;
+                    // Feedback imediato no input (On Blur / Focus Out)
+                    setTimeout(() => {
+                        document.getElementById('text_answer').addEventListener('blur', validateAnswer);
+                    }, 100);
+                    break;
+                case 'match':
+                    q.questions.forEach((question, index) => {
+                        let optionsHTML = `<option value="">-- Selecione --</option>`;
+                        q.dropdownOptions.forEach(opt => {
+                            optionsHTML += `<option value="${opt}">${opt}</option>`;
+                        });
+                        optionsGroup.innerHTML += `
+                            <div class="match-row">
+                                <span class="match-question">${question}</span>
+                                <select class="select-input match-select" data-index="${index}">
+                                    ${optionsHTML}
+                                </select>
+                            </div>
+                        `;
+                    });
+                    break;
+            }
+
+            els.container.appendChild(optionsGroup);
+            updateProgress();
+            
+            els.submitBtn.style.display = 'block';
+            els.submitBtn.disabled = false;
+            els.nextBtn.style.display = 'none';
+
+            // Adiciona listener se não for input text (onde já pus on blur)
+            if(q.type !== 'text') {
+                els.submitBtn.onclick = validateAnswer;
+            } else {
+                // Para input text o botão submit também funciona
+                els.submitBtn.onclick = validateAnswer;
+            }
+        }
+
+        function updateProgress() {
+            const total = state.questions.length;
+            const current = state.currentIndex + 1;
+            els.progressText.textContent = `Pergunta ${current} de ${total}`;
+            els.progressFill.style.width = `${(current / total) * 100}%`;
+        }
+
+        // Validação e Feedback UI (Cores, transições)
+        function validateAnswer() {
+            const q = state.questions[state.currentIndex];
+            let isCorrect = false;
+
+            // Prevenir dupla validação
+            els.submitBtn.disabled = true;
+            
+            // Remove event listeners para evitar alterações após submissão
+            document.querySelectorAll('input, select').forEach(el => el.disabled = true);
+
+            switch (q.type) {
+                case 'tf':
+                    const selectedRadio = document.querySelector('input[name="tf_answer"]:checked');
+                    if (!selectedRadio) {
+                        alert("Por favor, seleciona uma opção.");
+                        document.querySelectorAll('input, select').forEach(el => el.disabled = false);
+                        els.submitBtn.disabled = false;
+                        return; // Aborta se nada estiver selecionado
+                    }
+                    if (selectedRadio.value === q.correctAnswer) {
+                        isCorrect = true;
+                        selectedRadio.parentElement.classList.add('correct-answer');
+                    } else {
+                        selectedRadio.parentElement.classList.add('incorrect-answer');
+                        // Destaca a correta
+                        document.querySelector(`input[value="${q.correctAnswer}"]`).parentElement.classList.add('correct-answer');
+                    }
+                    break;
+
+                case 'checkbox':
+                    const checkedBoxes = Array.from(document.querySelectorAll('input[name="cb_answer"]:checked')).map(el => el.value);
+                    const allCheckboxes = document.querySelectorAll('input[name="cb_answer"]');
+                    
+                    let correctCount = 0;
+                    let wrongCount = 0;
+
+                    allCheckboxes.forEach(cb => {
+                        const val = cb.value;
+                        const isThisCorrect = q.correctAnswers.includes(val);
+                        
+                        if (cb.checked) {
+                            if (isThisCorrect) {
+                                cb.parentElement.classList.add('correct-answer');
+                                correctCount++;
+                            } else {
+                                cb.parentElement.classList.add('incorrect-answer');
+                                wrongCount++;
+                            }
+                        } else if (isThisCorrect) {
+                            // Destaca o que faltou selecionar
+                            cb.parentElement.style.borderStyle = 'dashed';
+                            cb.parentElement.style.borderColor = 'var(--success-color)';
+                        }
+                    });
+
+                    if (correctCount === q.correctAnswers.length && wrongCount === 0) {
+                        isCorrect = true;
+                    }
+                    break;
+
+                case 'text':
+                    const txtInput = document.getElementById('text_answer');
+                    const userAnswer = txtInput.value.toLowerCase().trim();
+                    if (!userAnswer) {
+                        txtInput.disabled = false;
+                        els.submitBtn.disabled = false;
+                        return;
+                    }
+                    
+                    if (userAnswer === q.correctAnswer) {
+                        isCorrect = true;
+                        txtInput.classList.add('correct-answer');
+                    } else {
+                        txtInput.classList.add('incorrect-answer');
+                        // Mostra a resposta correta abaixo
+                        const feedbackMsg = document.createElement('p');
+                        feedbackMsg.style.color = 'var(--danger-color)';
+                        feedbackMsg.style.marginTop = '0.5rem';
+                        feedbackMsg.innerHTML = `Incorreto. A resposta é: <b>${q.correctAnswer}</b>`;
+                        txtInput.parentElement.appendChild(feedbackMsg);
+                    }
+                    break;
+
+                case 'match':
+                    const selects = document.querySelectorAll('.match-select');
+                    let allMatched = true;
+                    
+                    selects.forEach(select => {
+                        const index = select.getAttribute('data-index');
+                        if (select.value === q.correctAnswers[index]) {
+                            select.classList.add('correct-answer');
+                        } else {
+                            select.classList.add('incorrect-answer');
+                            allMatched = false;
+                        }
+                    });
+
+                    if (allMatched && selects.length > 0) isCorrect = true;
+                    break;
+            }
+
+            if (isCorrect) state.score++;
+
+            // Troca de botões
+            els.submitBtn.style.display = 'none';
+            els.nextBtn.style.display = 'block';
+        }
+
+        // Avança para a próxima ou termina
+        els.nextBtn.addEventListener('click', () => {
+            state.currentIndex++;
+            if (state.currentIndex < state.questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        // Painel Final
+        function showResults() {
+            els.quizScreen.classList.remove('active');
+            els.header.style.display = 'none';
+            els.progressBg.style.display = 'none';
+            els.resultsScreen.classList.add('active');
+
+            const percentage = Math.round((state.score / state.questions.length) * 100);
+            
+            // Animação de gráfico circular CSS
+            const circle = document.getElementById('score-circle');
+            circle.style.background = `conic-gradient(var(--primary-color) ${percentage}%, var(--border-color) ${percentage}%)`;
+            
+            document.getElementById('final-score-text').textContent = `${percentage}%`;
+            document.getElementById('final-message').innerHTML = `Acertaste <b>${state.score}</b> em <b>${state.questions.length}</b> perguntas.`;
+        }
+
+        els.restartBtn = document.getElementById('restart-btn');
+        els.restartBtn.addEventListener('click', initQuiz);
+
+        // Bootstrap App
+        document.addEventListener('DOMContentLoaded', initQuiz);
+
+    </script>
+</body>
+</html>
